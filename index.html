@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 Sorpresa del 6° Dicembre 👑</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #e8d5e8 0%, #f0e6f5 50%, #ddd6f3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Snowflakes and crowns animation */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        .floating-item {
+            position: absolute;
+            top: -10px;
+            font-size: 1em;
+            opacity: 0.6;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 620px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(147, 112, 219, 0.25);
+            text-align: center;
+            position: relative;
+            animation: fadeInScale 1s ease-out;
+            border: 3px solid #b8a9c9;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .emoji-row {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            color: #7b68a6;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .date {
+            color: #8e7aa3;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .special-badge {
+            background: linear-gradient(135deg, #b8a9c9 0%, #9d8bb8 100%);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(184, 169, 201, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .crown-divider {
+            font-size: 2.5em;
+            color: #d4af37;
+            margin: 25px 0;
+            animation: crownBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes crownBounce {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            25% {
+                transform: scale(1.1) rotate(-5deg);
+            }
+            75% {
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+
+        .voucher-box {
+            background: linear-gradient(135deg, #f5f0fa 0%, #ebe3f3 100%);
+            border-radius: 25px;
+            padding: 40px 35px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(147, 112, 219, 0.15);
+            border: 3px solid #d4af37;
+            position: relative;
+        }
+
+        .voucher-box::before {
+            content: "";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3em;
+        }
+
+        .voucher-box h2 {
+            color: #7b68a6;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .voucher-box .main-text {
+            color: #5a4a6a;
+            font-size: 2em;
+            font-weight: bold;
+            line-height: 1.6;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+            color: white;
+            border-radius: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .voucher-box .validity {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #8e7aa3;
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        .poem-box {
+            background: linear-gradient(135deg, #fff8f0 0%, #fef5e7 100%);
+            border-radius: 20px;
+            padding: 30px 25px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 2px dashed #b8a9c9;
+        }
+
+        .poem-box p {
+            color: #5a4a6a;
+            font-size: 1.15em;
+            line-height: 1.9;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .poem-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #ffeaea 0%, #ffe0e0 100%);
+            border-radius: 15px;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border: 2px solid #e8b4b4;
+        }
+
+        .warning-box p {
+            color: #8b5a5a;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .warning-icon {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .sparkle-row {
+            font-size: 1.8em;
+            margin: 20px 0;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px dashed #d4c4e0;
+            color: #8e7aa3;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .footer strong {
+            color: #7b68a6;
+        }
+
+        /* Decorative elements */
+        .deco-top, .deco-bottom {
+            font-size: 2em;
+            color: #b8a9c9;
+            margin: 10px 0;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-size: 1.3em;
+            color: #7b68a6;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 25px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .voucher-box .main-text {
+                font-size: 1.5em;
+            }
+
+            .special-badge {
+                font-size: 1.1em;
+                padding: 10px 25px;
+            }
+
+            .poem-box p {
+                font-size: 1.05em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowflakes and Items -->
+    <script>
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = Math.random() * 3 + 5 + 's';
+            snowflake.style.opacity = Math.random() * 0.4 + 0.3;
+            snowflake.style.fontSize = Math.random() * 0.8 + 0.5 + 'em';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 8000);
+        }
+
+        function createFloatingItem() {
+            const item = document.createElement('div');
+            item.classList.add('floating-item');
+            const items = ['👑', '✨', '⭐', '💜'];
+            item.innerHTML = items[Math.floor(Math.random() * items.length)];
+            item.style.left = Math.random() * 100 + '%';
+            item.style.animationDuration = Math.random() * 4 + 6 + 's';
+            item.style.opacity = Math.random() * 0.4 + 0.3;
+            item.style.fontSize = Math.random() * 0.8 + 0.6 + 'em';
+            document.body.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, 10000);
+        }
+
+        setInterval(createSnowflake, 400);
+        setInterval(createFloatingItem, 600);
+    </script>
+
+    <div class="container">
+        <div class="header">
+            <div class="emoji-row">🎁 🎄 🎅🏼</div>
+            <div class="deco-top">✨ 👑 ✨</div>
+            <h1>Sorpresa del 6° Dicembre</h1>
+            <div class="date">Casella N°6 del Calendario dell'Avvento</div>
+        </div>
+
+        <div class="special-badge">🏳️ BUONO RAGIONE 🏳️</div>
+
+        <div class="crown-divider">👑</div>
+
+        <div class="voucher-box">
+            <h2>🎟️ Buono Speciale 🎟️</h2>
+            <div class="main-text">HAI RAGIONE TU</div>
+            <p class="validity">⏰ Valido per 24 ore ⏰</p>
+        </div>
+
+        <div class="sparkle-row">✨ 💜 ✨</div>
+
+        <div class="footer">
+            <p><strong>Validità:</strong> Solo oggi, 6 dicembre 📅</p>
+            <p><strong>Condizioni:</strong> Utilizzabile per qualsiasi discussione 💬</p>
+            <p><strong>Effetti collaterali:</strong> Possibile sorriso soddisfatto 😏</p>
+        </div>
+
+        <div class="deco-bottom">🎄 👑 🎄</div>
+    </div>
+</body>
+</html>
